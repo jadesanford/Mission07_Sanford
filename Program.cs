@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using Mission6Assignment.Data;
-using Mission6Assignment.Models;
+using Mission7Assignment.Data;
+using Mission7Assignment.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +9,7 @@ builder.Services.AddControllersWithViews();
 
 // add database content for sqlite
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=movies.db"));
+    options.UseSqlite("Data Source=JoelHiltonMovieCollection.sqlite"));
 
 var app = builder.Build();
 

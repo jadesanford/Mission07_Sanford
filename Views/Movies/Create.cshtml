@@ -1,64 +1,89 @@
-@model Mission6Assignment.Models.Movie
+@model Mission7Assignment.Models.Movie
 
-<!-- heading -->
-<h1>Add a New Movie</h1>
+@{
+    ViewData["Title"] = "Add New Movie";
+}
 
-<!-- form for entering movies -->
-<form asp-action="Create" method="post">
-    
-    <!-- title -->
-    <div class="mb-2">
+<h1 class="mb-3">Add a New Movie</h1>
+
+<form asp-action="Create" method="post" class="needs-validation">
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <!-- Category dropdown -->
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+            <option value="">Select Category</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <!-- Title -->
+    <div class="mb-3">
         <label asp-for="Title" class="form-label"></label>
-        <input asp-for="Title" class="form-control"/>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
     </div>
 
-    <!-- director -->
-    <div class="mb-2">
+    <!-- Director -->
+    <div class="mb-3">
         <label asp-for="Director" class="form-label"></label>
-        <input asp-for="Director" class="form-control"/>
+        <input asp-for="Director" class="form-control" />
+        <span asp-validation-for="Director" class="text-danger"></span>
     </div>
 
-    <!-- genre -->
-    <div class="mb-2">
-        <label asp-for="Genre" class="form-label"></label>
-        <input asp-for="Genre" class="form-control"/>
-    </div>
-
-    <!-- year -->
-    <div class="mb-2">
+    <!-- Year (must be 1888 or later) -->
+    <div class="mb-3">
         <label asp-for="Year" class="form-label"></label>
-        <input asp-for="Year" class="form-control" type="number"/>
+        <input asp-for="Year" class="form-control" type="number" min="1888" />
+        <span asp-validation-for="Year" class="text-danger"></span>
     </div>
 
-    <!-- rating -->
-    <div class="mb-2">
+    <!-- Rating dropdown -->
+    <div class="mb-3">
         <label asp-for="Rating" class="form-label"></label>
         <select asp-for="Rating" class="form-select">
+            <option value="">Select Rating</option>
             <option>G</option>
             <option>PG</option>
             <option>PG-13</option>
             <option>R</option>
+            <option>NR</option>
+            <option>TV-14</option>
         </select>
+        <span asp-validation-for="Rating" class="text-danger"></span>
     </div>
 
-    <!-- edited checkbox boolean-->
-    <div class="mb-2 form-check">
-        <input asp-for="Edited" class="form-check-input" type="checkbox"/>
+    <!-- Edited checkbox -->
+    <div class="form-check mb-3">
+        <input asp-for="Edited" class="form-check-input" />
         <label asp-for="Edited" class="form-check-label"></label>
     </div>
 
-    <!-- lent to -->
-    <div class="mb-2">
+    <!-- Copied To Plex checkbox -->
+    <div class="form-check mb-3">
+        <input asp-for="CopiedToPlex" class="form-check-input" />
+        <label asp-for="CopiedToPlex" class="form-check-label"></label>
+    </div>
+
+    <!-- Lent To (optional) -->
+    <div class="mb-3">
         <label asp-for="LentTo" class="form-label"></label>
-        <input asp-for="LentTo" class="form-control"/>
+        <input asp-for="LentTo" class="form-control" />
     </div>
 
-    <!-- notes -->
-    <div class="mb-2">
+    <!-- Notes (optional, max 25 chars) -->
+    <div class="mb-3">
         <label asp-for="Notes" class="form-label"></label>
-        <input asp-for="Notes" class="form-control" maxlength="25"/>
+        <input asp-for="Notes" class="form-control" maxlength="25" />
     </div>
 
-    <!-- the submit button to add movie-->
     <button type="submit" class="btn btn-success">Add Movie</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
 </form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

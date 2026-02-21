@@ -1,30 +1,42 @@
 using System.ComponentModel.DataAnnotations;
-// this defines the movie model and sets rules for the database entering
-namespace Mission6Assignment.Models
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Mission7Assignment.Models
 {
     public class Movie
     {
-        //these are all the keys 
-        public int Id { get; set; }
+        [Key]
+        public int MovieId { get; set; }
 
-        [Required, StringLength(100)]
-        public string Title { get; set; }
+        [Required]
+        public int CategoryId { get; set; }
 
-        [Required, StringLength(50)]
-        public string Director { get; set; }
+        [ForeignKey("CategoryId")]
+        public Category? Category { get; set; }
+        
 
-        [Required, StringLength(50)]
-        public string Genre { get; set; }
+        [Required]
+        [StringLength(100)]
+        public string? Title { get; set; }
 
-        [Required, Range(1888, 2100)]
+        [Required]
+        [Range(1888, 2100, ErrorMessage = "Year must be 1888 or later")]
         public int Year { get; set; }
 
         [Required]
-        public string Rating { get; set; } // G, PG, PG-13, R
+        [StringLength(100)]
+        public string? Director { get; set; }
 
-        public bool Edited { get; set; } = false;
+        [Required]
+        public string? Rating { get; set; }
+
+        [Required]
+        public bool Edited { get; set; }
 
         public string? LentTo { get; set; }
+
+        [Required]
+        public bool CopiedToPlex { get; set; }
 
         [StringLength(25)]
         public string? Notes { get; set; }

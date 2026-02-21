@@ -2435,11 +2435,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/jadesanford/RiderProjects/Mission6Assignment/Mission6Assignment/Mission6Assignment.csproj",
-      "projectName": "Mission6Assignment",
-      "projectPath": "/Users/jadesanford/RiderProjects/Mission6Assignment/Mission6Assignment/Mission6Assignment.csproj",
+      "projectUniqueName": "/Users/jadesanford/RiderProjects/Mission7Assignment/Mission7Assignment/Mission7Assignment.csproj",
+      "projectName": "Mission7Assignment",
+      "projectPath": "/Users/jadesanford/RiderProjects/Mission7Assignment/Mission7Assignment/Mission7Assignment.csproj",
       "packagesPath": "/Users/jadesanford/.nuget/packages/",
-      "outputPath": "/Users/jadesanford/RiderProjects/Mission6Assignment/Mission6Assignment/obj/",
+      "outputPath": "/Users/jadesanford/RiderProjects/Mission7Assignment/Mission7Assignment/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/jadesanford/.nuget/NuGet/NuGet.Config"

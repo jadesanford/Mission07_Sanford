@@ -1,0 +1,92 @@
+@model Mission7Assignment.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h1 class="mb-3">Edit Movie</h1>
+
+<form asp-action="Edit" method="post" class="needs-validation">
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    @* Hidden field to preserve the MovieId on POST *@
+    <input type="hidden" asp-for="MovieId" />
+
+    <!-- Category dropdown -->
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+            <option value="">Select Category</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <!-- Title -->
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <!-- Director -->
+    <div class="mb-3">
+        <label asp-for="Director" class="form-label"></label>
+        <input asp-for="Director" class="form-control" />
+        <span asp-validation-for="Director" class="text-danger"></span>
+    </div>
+
+    <!-- Year -->
+    <div class="mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" type="number" min="1888" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <!-- Rating dropdown -->
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label"></label>
+        <select asp-for="Rating" class="form-select">
+            <option value="">Select Rating</option>
+            <option>G</option>
+            <option>PG</option>
+            <option>PG-13</option>
+            <option>R</option>
+            <option>NR</option>
+            <option>TV-14</option>
+        </select>
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+
+    <!-- Edited checkbox -->
+    <div class="form-check mb-3">
+        <input asp-for="Edited" class="form-check-input" />
+        <label asp-for="Edited" class="form-check-label"></label>
+    </div>
+
+    <!-- Copied To Plex checkbox -->
+    <div class="form-check mb-3">
+        <input asp-for="CopiedToPlex" class="form-check-input" />
+        <label asp-for="CopiedToPlex" class="form-check-label"></label>
+    </div>
+
+    <!-- Lent To (optional) -->
+    <div class="mb-3">
+        <label asp-for="LentTo" class="form-label"></label>
+        <input asp-for="LentTo" class="form-control" />
+    </div>
+
+    <!-- Notes (optional, max 25 chars) -->
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <input asp-for="Notes" class="form-control" maxlength="25" />
+    </div>
+
+    <button type="submit" class="btn btn-warning">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

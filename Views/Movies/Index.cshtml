@@ -1,28 +1,51 @@
-@model IEnumerable<Mission6Assignment.Models.Movie>
+@model IEnumerable<Mission7Assignment.Models.Movie>
 
-<h1>Movie Collection</h1>
-<a class="btn btn-primary mb-3" href="/Movies/Create">Add New Movie</a>
+@{
+    ViewData["Title"] = "Movie Collection";
+}
 
-<table class="table table-striped">
-    <thead>
-    <tr>
-        <th>Title</th><th>Director</th><th>Genre</th><th>Year</th><th>Rating</th>
-        <th>Edited</th><th>Lent To</th><th>Notes</th>
-    </tr>
-    </thead>
-    <tbody>
-    @foreach(var movie in Model)
-    {
+<h1 class="mb-3">Movie Collection</h1>
+
+<a asp-action="Create" class="btn btn-info mb-3">&#10133; Add New Movie</a>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover shadow-sm align-middle">
+        <thead class="table-info">
         <tr>
-            <td>@movie.Title</td>
-            <td>@movie.Director</td>
-            <td>@movie.Genre</td>
-            <td>@movie.Year</td>
-            <td>@movie.Rating</td>
-            <td>@(movie.Edited ? "Yes" : "No")</td> <!-- Changed here -->
-            <td>@movie.LentTo</td>
-            <td>@movie.Notes</td>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Director</th>
+            <th>Year</th>
+            <th>Rating</th>
+            <th>Edited</th>
+            <th>Lent To</th>
+            <th>On Plex</th>
+            <th>Notes</th>
+            <th>Actions</th>
         </tr>
-    }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Title</td>
+                <td>@movie.Category?.CategoryName</td>
+                <td>@movie.Director</td>
+                <td>@movie.Year</td>
+                <td>@movie.Rating</td>
+                <td>@(movie.Edited ? "Yes" : "No")</td>
+                <td>@(string.IsNullOrEmpty(movie.LentTo) ? "—" : movie.LentTo)</td>
+                <td>@(movie.CopiedToPlex ? "Yes" : "No")</td>
+                <td>@(string.IsNullOrEmpty(movie.Notes) ? "—" : movie.Notes)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@movie.MovieId"
+                       class="btn btn-sm btn-warning me-1">Edit</a>
+
+                    <a asp-action="Delete" asp-route-id="@movie.MovieId"
+                       class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
